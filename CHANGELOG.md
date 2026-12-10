@@ -2,6 +2,11 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+- Bedrock form to create shops (`/cs gui`, needs Floodgate)
+
 ## [1.5.1] - 2026-02-15
 
 ### Added

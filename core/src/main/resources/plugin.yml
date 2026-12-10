@@ -3,6 +3,7 @@ version: '${project.version}'
 main: de.acranum.chestshop.ChestShop
 api-version: '1.19'
 depend: [Vault]
+softdepend: [floodgate]
 
 commands:
   chestshop:
