@@ -41,6 +41,11 @@ public class ChestShopCommand implements CommandExecutor, TabExecutor {
                 case "info":
                     InfoGUI.InfoGUI(commandSender);
                     return true;
+                case "gui":
+                    if (Bukkit.getPluginManager().isPluginEnabled("floodgate") && de.acranum.chestshop.GUIs.FloodgateForm.isBedrock(player)) {
+                        de.acranum.chestshop.GUIs.FloodgateForm.open(player);
+                    } else player.sendMessage(lang.getMessage("guiOnlyBedrock"));
+                    return true;
                 case "search":
                     if (args.length > 1) search(args[1].toUpperCase(), player);
                     else player.sendMessage(lang.getMessage("noArr"));

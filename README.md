@@ -42,6 +42,33 @@ Compatible with plugins such as (LuckPerms, GroupManager, PowerRanks)
 5. If you now click on `Done`, you can set the item for the chestshop by right clicking the sign with the item you want to sell in your hand
 6. Your shop should have been created
 
+## Bedrock players (Floodgate):
+Bedrock players can create shops with a form instead of typing the sign text by hand. This needs [Floodgate](https://geysermc.org/download#floodgate) on the server where ChestShop runs. Without Floodgate the plugin works as before.
+
+**Create a shop with the form:**
+1. Place a sign on the chest
+2. Hold the item you want to sell or buy in your hand
+3. Look at the sign and run `/cs gui`
+4. Fill in the form and press `Submit`
+   - **Price** – price for one offer
+   - **Type** – `Shop sells items` or `Shop buys items`
+   - **Amount** – how many items one click trades
+   - **Admin shop** – only shown with the permission `chestshop.admincreate`
+
+The same rules as for normal shops apply (permission `chestshop.create`, shop limit, blacklisted items and worlds). Buying and selling works as before by right clicking the sign. Java players are not affected, `/cs gui` only works for Bedrock players.
+
+**Floodgate behind a proxy (Velocity, BungeeCord):**
+<br>
+Bedrock players join through Geyser on the proxy, so a backend server only knows them as Java players. For the form, Floodgate must also run on the backend server where ChestShop is installed:
+1. Install Floodgate on the proxy (Geyser and Floodgate) and set `auth-type: floodgate` in Geyser's `config.yml`.
+2. Install the Floodgate plugin for Spigot/Paper on the backend server.
+3. Make sure player information forwarding works. On BungeeCord set `ip_forward: true` in the proxy's `config.yml` and `bungeecord: true` in the backend's `spigot.yml`. On Velocity set up modern or legacy forwarding as described in the Velocity docs.
+4. In the Floodgate `config.yml` on the proxy set `send-floodgate-data: true`.
+5. Copy the `key.pem` from the proxy's Floodgate folder to the Floodgate folder of every backend server. All servers need the same key.
+6. Restart the proxy and the backend servers.
+
+ChestShop then detects Bedrock players on the backend by itself, no extra setting needed. Never share the `key.pem`, it lets Bedrock accounts skip the Java login. See the [Floodgate setup guide](https://geysermc.org/wiki/floodgate/setup/) for details.
+
 ![ChestShopExplain](https://github.com/user-attachments/assets/0e4ecf1d-c910-4c2c-9162-ee63b7a5917c)
 
 ⚠️When sneaking, a whole stack is bought (if available)
@@ -58,6 +85,8 @@ To keep the plugin as simple as possible, there are **[Add-ons](https://github.c
 
 - **/chestshop info** – View information about the item in the shop.
   - `EXECUTE COMMAND WHILE LOOKING AT A SHOP SIGN!`
+- **/chestshop gui** – Create a shop with a form (Bedrock players only, needs Floodgate).
+  - `LOOK AT A WALL SIGN ON A CHEST AND HOLD THE ITEM!`
 - **/chestshop search + [item]** – Search for shops selling a specific item.
 - **/chestshop reload** - Reload addons (as OP only)
 - **/chestshop cleanup** - Clean up the config by removing invalid shops (as OP only)
