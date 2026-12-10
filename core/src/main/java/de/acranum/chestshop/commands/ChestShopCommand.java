@@ -41,6 +41,14 @@ public class ChestShopCommand implements CommandExecutor, TabExecutor {
                 case "info":
                     InfoGUI.InfoGUI(commandSender);
                     return true;
+                case "create":
+                    create(player, args);
+                    return true;
+                case "gui":
+                    if (Bukkit.getPluginManager().isPluginEnabled("floodgate") && de.acranum.chestshop.GUIs.FloodgateForm.isBedrock(player)) {
+                        de.acranum.chestshop.GUIs.FloodgateForm.open(player);
+                    } else player.sendMessage(lang.getMessage("guiOnlyBedrock"));
+                    return true;
                 case "search":
                     if (args.length > 1) search(args[1].toUpperCase(), player);
                     else player.sendMessage(lang.getMessage("noArr"));
@@ -54,6 +62,32 @@ public class ChestShopCommand implements CommandExecutor, TabExecutor {
             }
         } else player.sendMessage(lang.getMessage("noArr"));
         return false;
+    }
+
+    // /cs create <Preis> <sell|buy> [Menge]
+    private void create(Player p, String[] args) {
+        String usage = de.acranum.chestshop.Util.ShopCreator.msg("createUsage", "§cUsage: /cs create <price> <sell|buy> [amount]");
+        if (args.length < 3 || args.length > 4) {
+            p.sendMessage(usage);
+            return;
+        }
+        double price;
+        int amount = 1;
+        try {
+            price = Double.parseDouble(args[1].replace(",", "."));
+            if (args.length == 4) amount = Integer.parseInt(args[3]);
+        } catch (NumberFormatException e) {
+            p.sendMessage(usage);
+            return;
+        }
+        boolean buying;
+        if (args[2].equalsIgnoreCase("buy")) buying = true;
+        else if (args[2].equalsIgnoreCase("sell")) buying = false;
+        else {
+            p.sendMessage(usage);
+            return;
+        }
+        de.acranum.chestshop.Util.ShopCreator.create(p, de.acranum.chestshop.Util.ShopCreator.getTargetSign(p), p.getInventory().getItemInMainHand(), price, buying, amount, false);
     }
 
     private void search(String mat, Player p) {
@@ -96,8 +130,8 @@ public class ChestShopCommand implements CommandExecutor, TabExecutor {
         Player p = (Player) commandSender;
         final List<String> valdArguments = new ArrayList<>();
         if (args.length == 1) {
-            if (p.isOp()) StringUtil.copyPartialMatches(args[0], Arrays.asList("info", "search", "reload", "cleanup"), valdArguments);
-            else StringUtil.copyPartialMatches(args[0], Arrays.asList("info", "search"), valdArguments);
+            if (p.isOp()) StringUtil.copyPartialMatches(args[0], Arrays.asList("info", "search", "create", "reload", "cleanup"), valdArguments);
+            else StringUtil.copyPartialMatches(args[0], Arrays.asList("info", "search", "create"), valdArguments);
 
             return valdArguments;
         }
@@ -112,6 +146,15 @@ public class ChestShopCommand implements CommandExecutor, TabExecutor {
             }
             StringUtil.copyPartialMatches(args[1], list, valdArguments);
             return valdArguments;
+        }
+
+        if (args[0].equalsIgnoreCase("create")) {
+            if (args.length == 2) return Arrays.asList("10", "100", "1000");
+            if (args.length == 3) {
+                StringUtil.copyPartialMatches(args[2], Arrays.asList("sell", "buy"), valdArguments);
+                return valdArguments;
+            }
+            if (args.length == 4) return Arrays.asList("1", "16", "64");
         }
 
         return Arrays.asList("");
