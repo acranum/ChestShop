@@ -63,3 +63,4 @@ version: 1.04
 "guiItemChanged": "§cHalte dasselbe Item in der Hand"
 "noSignTarget": "§cSchau auf ein Schild an einer Kiste"
 "guiOnlyBedrock": "§cDieser Befehl ist nur für Bedrock-Spieler"
+"createUsage": "§cNutzung: /cs create <Preis> <sell|buy> [Menge]"

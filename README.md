@@ -85,6 +85,7 @@ To keep the plugin as simple as possible, there are **[Add-ons](https://github.c
 
 - **/chestshop info** – View information about the item in the shop.
   - `EXECUTE COMMAND WHILE LOOKING AT A SHOP SIGN!`
+- **/chestshop create <price> <sell|buy> [amount]** – Turn the wall sign you look at into a shop with the item in your hand (`sell` = the shop sells the item, `buy` = the shop buys it).
 - **/chestshop gui** – Create a shop with a form (Bedrock players only, needs Floodgate).
   - `LOOK AT A WALL SIGN ON A CHEST AND HOLD THE ITEM!`
 - **/chestshop search + [item]** – Search for shops selling a specific item.
